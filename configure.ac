@@ -28,8 +28,8 @@ AM_INIT_AUTOMAKE([foreign subdir-objects nostdinc])
 
 # Define date of package, etc. Could be useful in auto-generated
 # documentation.
-PACKAGE_YEAR=2025
-PACKAGE_DATE="12/26"
+PACKAGE_YEAR=2026
+PACKAGE_DATE="07/24"
 
 abs_top_srcdir=`AS_DIRNAME([$0])`
 
@@ -312,6 +312,8 @@ m4_define([MY_CHECK_FRAMEWORK],
 
 case "${host_os}" in
   *darwin* | *-macos10*)
+    test -z "$MACOSX_DEPLOYMENT_TARGET" && MACOSX_DEPLOYMENT_TARGET=$(sw_vers -productVersion 2>/dev/null || echo 10.15)
+    AC_SUBST([MACOSX_DEPLOYMENT_TARGET])
     MY_CHECK_FRAMEWORK([Accelerate])
     if test $my_cv_framework_Accelerate = yes; then
       AM_CPPFLAGS="-DHAVE_FRAMEWORK_ACCELERATE $AM_CPPFLAGS"
@@ -324,7 +326,7 @@ case "${host_os}" in
 esac
 
 # check whether to build tesseract with -fvisibility=hidden -fvisibility-inlines-hidden
-# http://gcc.gnu.org/wiki/Visibility
+# https://gcc.gnu.org/wiki/Visibility
 # https://groups.google.com/g/tesseract-dev/c/l2ZFrpgYkSc/m/_cdYSRDSXuUJ
 AC_MSG_CHECKING([--enable-visibility argument])
 AC_ARG_ENABLE([visibility],
